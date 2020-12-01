@@ -1,0 +1,7 @@
+sourceCompatibility='1.8'
+
+dependencies {
+	compile "org.apache.httpcomponents:httpcore:4.4"
+	compile "commons-io:commons-io:2.4"
+	compile(group: 'com.google.guava', name: 'guava', version: '28.2-jre')
+}

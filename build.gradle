@@ -1,0 +1,10 @@
+apply from: 'dependencies.gradle'
+
+allprojects {
+    apply plugin: 'eclipse'
+}
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'maven-publish'
+}
