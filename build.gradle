@@ -1,6 +1,12 @@
 apply from: 'dependencies.gradle'
 
 allprojects {
+
+    repositories {
+        maven { url repositoryBaseURL + '/testautomation-ext-local' }
+        maven { url repositoryBaseURL + '/jcenter' }
+    }
+
     apply plugin: 'eclipse'
 }
 
