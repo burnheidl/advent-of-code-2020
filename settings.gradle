@@ -1,1 +1,2 @@
-include	'advent-of-code-2020-01'
+include	'advent-of-code-2020-01',
+		'advent-of-code-2020-02'
