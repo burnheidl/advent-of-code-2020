@@ -7,15 +7,8 @@ public class Day3Part1 {
 	public static void main(String ... args) throws IOException {
 		Grid grid = Grid.parse();
 		int treecount = 0;
-		Slope slope = new Slope();
+		Slope slope = new Slope(3, 1);
+		System.out.println(slope.getTreeCount(grid));
 		
-		for(Point p = slope.getPoint(); p != null; p = slope.nextPoint(grid)) {
-			Geology geology = grid.get(p);
-			if(geology == Geology.TREE) {
-				treecount++;
-			}
-			
-		}
-		System.out.println(treecount);
 	}
 }
