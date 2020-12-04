@@ -8,6 +8,6 @@ public class Day4Part1 {
 
 	public static void main(String ... args) throws IOException {
 		List<Passport> passports = DataUtil.readResource().stream().map(Passport::parse).collect(Collectors.toList());
-		System.out.println(passports.stream().filter(Passport::isValid).count());
+		System.out.println(passports.stream().filter(Passport::isValidPart1).count());
 	}
 }
