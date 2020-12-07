@@ -15,4 +15,8 @@ public class BagRegistry {
 		}
 		return REGISTRY.get(color);
 	}
+	
+	static void print() {
+		REGISTRY.values().forEach(System.out::println);
+	}
 }

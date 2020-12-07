@@ -46,6 +46,14 @@ public class Bag {
 		}
 	}
 	
+	public int getNrContainedBags() {
+		int cnt = 1;
+		for (Entry<Bag, Integer> entry : containments.entrySet()) {
+			cnt += entry.getValue() * entry.getKey().getNrContainedBags();
+		}
+		return cnt;
+	}
+	
 	static Bag parse(String entry) {
 		String color = StringUtils.trim(StringUtils.substringBefore(entry, "contain").replace("bags", ""));
 		String containmentString = StringUtils.stripEnd(StringUtils.substringAfter(entry, "contain"), ".").trim();
@@ -55,7 +63,8 @@ public class Bag {
 			int spaceIdx = s.indexOf(' ');
 			Bag b = BagRegistry.get(s.substring(spaceIdx + 1));
 			b.containedBy.add(bag);
-			bag.containments.put(b, Ints.tryParse(s.substring(0, spaceIdx)));
+			Integer tryParse = Ints.tryParse(s.substring(0, spaceIdx));
+			bag.containments.put(b, tryParse == null ? 0 : tryParse.intValue());
 		}
 		return bag;
 	}
