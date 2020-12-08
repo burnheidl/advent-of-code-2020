@@ -1,6 +1,5 @@
 package com.dynatrace.stha.aoc2020;
 
-import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class Instruction {
@@ -19,34 +18,45 @@ public class Instruction {
 		return op + " " + i;
 	}
 	
+	public Instruction modify() {
+		switch(this.op) {
+			case ACC:
+				return this;
+			case JMP:
+				return new Instruction(Operation.NOP, i);
+			case NOP:
+				return new Instruction(Operation.JMP, i);
+			default:
+				throw new RuntimeException();
+		}
+	}
+	
 	public static Instruction parse(String str) {
 		int blankIdx = str.indexOf(' ');
 		return new Instruction(Operation.parse(str.substring(0, blankIdx)), Integer.parseInt(str.substring(blankIdx + 1)));
 	}
 	
-	public void execute(List<Instruction> instructions, AtomicInteger accumulator) {
-		execute(instructions, accumulator, 0);
+	public AtomicInteger execute(Program program) {
+		return execute(program, 0);
 	}
 	
-	private void execute(List<Instruction> instructions, AtomicInteger accumulator, int pos) {
+	private AtomicInteger execute(Program program, int pos) {
 		if(executed) {
-			throw new RuntimeException(toString() + " has already been executed. accumulator value: " + accumulator.get());
+			return program.accumulator;
 		}
 		executed = true;
 		switch(op) {
 			case ACC: {
-				accumulator.addAndGet(i);
-				instructions.get(pos + 1).execute(instructions, accumulator, pos+1);
-				break;
+				program.accumulator.addAndGet(i);
+				return program.getInstruction(pos + 1).execute(program, pos+1);
 			}
 			case JMP: {
-				instructions.get(pos + i).execute(instructions, accumulator, pos+i);
-				break;
+				return program.getInstruction(pos + i).execute(program, pos+i);
 			}
 			case NOP: {
-				instructions.get(pos + 1).execute(instructions, accumulator, pos+1);
-				break;
+				return program.getInstruction(pos + 1).execute(program, pos+1);
 			}
 		}
+		throw new RuntimeException();
 	}
 }
